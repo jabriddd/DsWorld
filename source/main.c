@@ -101,7 +101,7 @@ int main(void) {
     Kart kart;
     kart_init(&kart);
 
-    while (pmMainLoop()) {
+    while (1) {
         scanKeys();
         int held = keysHeld();
         int down = keysDown();
