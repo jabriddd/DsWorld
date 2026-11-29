@@ -1,0 +1,21 @@
+name: Compilar
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: skylyrac/blocksds:slim-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compilar
+        run: make
+
+      - name: Guardar el .nds
+        uses: actions/upload-artifact@v4
+        with:
+          name: kart-ds
+          path: kart-ds.nds
